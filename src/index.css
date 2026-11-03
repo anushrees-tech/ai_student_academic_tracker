@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-800 font-sans antialiased;
+  }
+
+  .dark body {
+    @apply bg-ink-950 text-ink-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-200 rounded-full;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-ink-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-300;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-600;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-ink-100;
+  }
+  .dark .glass {
+    background-color: rgba(26, 30, 38, 0.8);
+    backdrop-filter: blur(12px);
+    border-color: #2d333f;
+  }
+
+  .card-base {
+    @apply bg-white rounded-2xl border border-ink-100 shadow-card transition-all duration-200;
+  }
+  .dark .card-base {
+    background-color: #1a1e26;
+    border-color: #2d333f;
+    box-shadow: none;
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover hover:border-ink-200;
+  }
+  .dark .card-hover:hover {
+    border-color: #363e50;
+    background-color: rgba(45, 51, 63, 0.5);
+  }
+
+  .input-base {
+    @apply w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-ink-800 placeholder:text-ink-300
+           focus:outline-none focus:ring-2 focus:ring-brand-400/40 focus:border-brand-400 transition;
+  }
+  .dark .input-base {
+    border-color: #363e50;
+    background-color: #2d333f;
+    color: #eceef2;
+  }
+  .dark .input-base::placeholder {
+    color: #59657e;
+  }
+  .dark .input-base:focus {
+    --tw-ring-color: rgba(96, 165, 250, 0.3);
+    border-color: #3b82f6;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-ink-500
+           hover:text-ink-800 hover:bg-ink-50 transition-all duration-150 cursor-pointer;
+  }
+  .dark .nav-link {
+    color: #7b88a1;
+  }
+  .dark .nav-link:hover {
+    color: #eceef2;
+    background-color: #2d333f;
+  }
+
+  .nav-link-active {
+    @apply text-brand-700 bg-brand-50 font-semibold;
+  }
+  .dark .nav-link-active {
+    color: #93c5fd;
+    background-color: rgba(59, 130, 246, 0.15);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Global dark overrides for page-level utility classes */
+/* Placed outside @layer so .dark-qualified selectors win on specificity */
+.dark .bg-white:not(.dark\:bg-ink-900):not(.dark\:bg-ink-800) {
+  background-color: #1a1e26;
+}
+.dark .bg-ink-50 {
+  background-color: rgba(45, 51, 63, 0.5);
+}
+.dark .hover\:bg-ink-50:hover {
+  background-color: rgba(45, 51, 63, 0.6) !important;
+}
+.dark .border-ink-100 {
+  border-color: #2d333f;
+}
+.dark .border-ink-200 {
+  border-color: #363e50;
+}
+.dark .text-ink-800 {
+  color: #eceef2;
+}
+.dark .text-ink-700 {
+  color: #d5dae3;
+}
+.dark .text-ink-600 {
+  color: #b0b9c9;
+}
+.dark .text-ink-500 {
+  color: #7b88a1;
+}
+.dark .text-ink-400 {
+  color: #7b88a1;
+}
+.dark .bg-ink-100 {
+  background-color: #2d333f;
+}
+.dark .hover\:bg-ink-100:hover {
+  background-color: #363e50 !important;
+}
+.dark .bg-ink-200 {
+  background-color: #363e50;
+}
+.dark .hover\:bg-ink-200:hover {
+  background-color: #444e63 !important;
+}
+.dark .border-ink-300 {
+  border-color: #444e63;
+}
+.dark .bg-brand-50 {
+  background-color: rgba(59, 130, 246, 0.15);
+}
+.dark .bg-accent-50 {
+  background-color: rgba(16, 185, 129, 0.15);
+}
+.dark .bg-warning-50 {
+  background-color: rgba(245, 158, 11, 0.15);
+}
+.dark .bg-danger-50 {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+.dark .text-brand-700 {
+  color: #93c5fd;
+}
+.dark .text-brand-600 {
+  color: #60a5fa;
+}
+.dark .text-accent-700 {
+  color: #6ee7b7;
+}
+.dark .text-accent-600 {
+  color: #34d399;
+}
+.dark .text-warning-700 {
+  color: #fbbf24;
+}
+.dark .text-warning-600 {
+  color: #f59e0b;
+}
+.dark .text-danger-700 {
+  color: #f87171;
+}
+.dark .text-danger-600 {
+  color: #f87171;
+}
