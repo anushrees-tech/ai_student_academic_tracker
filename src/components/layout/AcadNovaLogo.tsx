@@ -1,5 +1,3 @@
-import { BrainCircuit, GraduationCap } from 'lucide-react';
-
 interface AcadNovaLogoProps {
   compact?: boolean;
 }
@@ -7,9 +5,8 @@ interface AcadNovaLogoProps {
 export function AcadNovaLogo({ compact = false }: AcadNovaLogoProps) {
   return (
     <div className={`flex items-center ${compact ? 'justify-center' : 'gap-3'}`} aria-label="AcadNova">
-      <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 via-brand-500 to-accent-500 text-white shadow-glow shrink-0">
-        <BrainCircuit className="w-6 h-6" strokeWidth={1.8} />
-        <GraduationCap className="absolute -right-1 -top-1 w-4 h-4 text-white drop-shadow-sm" strokeWidth={2.2} />
+      <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-ink-800 shadow-sm ring-1 ring-brand-100 dark:ring-brand-500/30 shrink-0 overflow-hidden">
+        <img src="/acadnova.svg" alt="AcadNova logo" className="w-9 h-9 object-contain" />
       </div>
       {!compact && (
         <div className="overflow-hidden">
