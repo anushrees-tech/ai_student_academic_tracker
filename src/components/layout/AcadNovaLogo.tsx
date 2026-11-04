@@ -5,8 +5,10 @@ interface AcadNovaLogoProps {
 export function AcadNovaLogo({ compact = false }: AcadNovaLogoProps) {
   return (
     <div className={`flex items-center ${compact ? 'justify-center' : 'gap-3'}`} aria-label="AcadNova">
-      <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-ink-800 shadow-sm ring-1 ring-brand-100 dark:ring-brand-500/30 shrink-0 overflow-hidden">
-        <img src="/Screenshot_2026-11-04_192319.png" alt="AcadNova logo" className="w-9 h-9 object-contain" />
+      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 via-brand-400 to-accent-400 p-[2px] shadow-glow shrink-0">
+        <div className="flex items-center justify-center w-full h-full rounded-[14px] bg-white dark:bg-ink-800 overflow-hidden">
+          <img src="/Screenshot_2026-11-04_192319.png" alt="AcadNova logo" className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal" />
+        </div>
       </div>
       {!compact && (
         <div className="overflow-hidden">
